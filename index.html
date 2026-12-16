@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b45">
+  <title>O‘simlik AI — o‘simlikni aniqlash</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">🌿</span><span>O‘simlik <b>AI</b></span></a>
+    <span class="tag">Tabiatni kashf eting</span>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">SUN’IY INTELLEKT YORDAMIDA</div>
+      <h1>O‘simlikni <span>bir zumda</span> aniqlang</h1>
+      <p>Rasm yuklang — AI o‘simlik turini topishga yordam beradi.</p>
+    </section>
+
+    <section class="panel">
+      <label class="upload" for="photoInput" id="dropArea">
+        <img id="preview" alt="Tanlangan o‘simlik rasmi" hidden>
+        <span class="upload-icon" id="uploadIcon">📷</span>
+        <strong id="uploadTitle">O‘simlik rasmini tanlang</strong>
+        <small id="uploadHint">Bu yerga bosing yoki rasmni olib kelib tashlang</small>
+        <span class="file-button">Rasm tanlash</span>
+      </label>
+      <input id="photoInput" type="file" accept="image/*" hidden>
+      <div class="fields">
+        <label for="organ">O‘simlikning qaysi qismi?</label>
+        <select id="organ">
+          <option value="auto">Avtomatik aniqlash</option>
+          <option value="leaf">Barg</option>
+          <option value="flower">Gul</option>
+          <option value="fruit">Meva</option>
+          <option value="bark">Daraxt po‘stlog‘i</option>
+        </select>
+      </div>
+      <button id="identifyBtn" class="primary" disabled>🌱 O‘simlikni aniqlash</button>
+      <p id="status" class="status" role="status" aria-live="polite">Boshlash uchun o‘simlik rasmini tanlang.</p>
+    </section>
+
+    <section id="result" class="panel result" hidden>
+      <div class="result-heading">ANIQLASH NATIJASI</div>
+      <h2 id="plantName"></h2>
+      <p id="latinName" class="latin"></p>
+      <div class="score-wrap"><span>Ishonchlilik darajasi</span><b id="score"></b></div>
+      <div class="meter"><span id="meterFill"></span></div>
+      <div class="detail-grid">
+        <div><small>Oila</small><strong id="family">—</strong></div>
+        <div><small>Muqobil nomlar</small><strong id="otherNames">—</strong></div>
+      </div>
+      <p class="notice">Natija AI taxminidir. Ayniqsa zaharli yoki dorivor o‘simliklarda uni mutaxassis bilan tekshiring.</p>
+    </section>
+
+    <details class="settings panel">
+      <summary>⚙️ AI sozlamalari — API kalitini kiritish</summary>
+      <p>PlantNet xizmatidan olingan API kalitingizni kiriting. Kalit faqat ushbu brauzerda saqlanadi.</p>
+      <label for="apiKey">PlantNet API kaliti</label>
+      <input id="apiKey" type="password" placeholder="API kalitingizni kiriting" autocomplete="off">
+      <div class="settings-actions">
+        <button id="saveKey" class="secondary">Kalitni saqlash</button>
+        <a href="https://my.plantnet.org/" target="_blank" rel="noopener">PlantNet'dan kalit olish ↗</a>
+      </div>
+      <small class="muted">API kalitini ommaviy yoki begona qurilmalarda ishlatmang. GitHub'ga kalit joylamang.</small>
+    </details>
+    <footer>O‘simlik AI · Tabiatni o‘rganish uchun yaratilgan loyiha</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
